@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我選了冷氣：三輪整理｜W10 動畫簡報</title>
+<link rel="stylesheet" href="reveal/dist/reveal.css">
+<style>
+  :root{
+    --ink:#07161C; --fg:#E9F3F3; --acc:#2FD9C4; --dim:#93ADB2;
+    --panel:rgba(233,243,243,.055);
+    --line:rgba(233,243,243,.16);
+    --line2:rgba(233,243,243,.3);
+  }
+  html,body{ background:var(--ink); margin:0; }
+  .reveal{ font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--fg); }
+
+  .reveal .slides > section.pg{
+    flex-direction:column; overflow:hidden;
+    height:900px !important; box-sizing:border-box;
+    padding:44px 92px 30px; text-align:left;
+    background:
+      radial-gradient(52% 62% at 84% 38%, rgba(47,217,196,.13), transparent 72%),
+      var(--ink);
+  }
+
+  .reveal .slides > section.pg.present{ display:flex !important; }
+
+  .hd{ display:flex; justify-content:space-between; align-items:center;
+       flex:0 0 auto; padding-bottom:10px; margin-bottom:16px;
+       border-bottom:1px solid var(--line); }
+  .tag{ font-size:36px; line-height:1.2; letter-spacing:.12em; color:var(--acc); font-weight:600; }
+  .tag::before{ content:""; display:inline-block; width:44px; height:2px;
+                background:var(--acc); vertical-align:middle; margin-right:18px; }
+  .pno{ font-size:36px; line-height:1.2; color:var(--dim); letter-spacing:.08em;
+        font-variant-numeric:tabular-nums; }
+
+  .main{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+  .ft{ flex:0 0 auto; display:flex; justify-content:space-between; align-items:center;
+       border-top:1px solid var(--line); padding-top:10px; margin-top:12px;
+       font-size:36px; line-height:1.2; color:var(--dim); letter-spacing:.04em; }
+
+  h1.t{ font-size:68px; line-height:1.12; font-weight:800; letter-spacing:-.02em; margin:0; color:var(--fg); }
+  .hero{ font-size:100px; line-height:1.05; font-weight:800; letter-spacing:-.02em; margin:0; color:var(--fg); }
+  .mark{ color:var(--acc); }
+
+  .who{ font-size:44px; line-height:1.42; color:var(--fg); margin:0 0 28px; font-weight:500; }
+  .why{ font-size:40px; line-height:1.48; color:var(--dim); margin:22px 0 0; }
+  .hl{ color:var(--fg); font-weight:700; border-bottom:4px solid var(--acc); padding-bottom:1px; }
+
+  .lbl{ font-size:36px; line-height:1.2; font-weight:700; color:var(--acc); letter-spacing:.08em; margin:0; }
+  .lbl::before{ content:""; display:inline-block; width:8px; height:8px; border-radius:50%;
+                background:var(--acc); margin-right:14px; vertical-align:middle; }
+  .note{ font-size:36px; line-height:1.45; color:var(--dim); margin:0; }
+
+  .art{ justify-self:center; width:400px; color:var(--fg); flex:0 0 auto; }
+  .art svg{ width:100%; height:auto; display:block; }
+  .art .breeze{ animation:breeze 3.2s ease-in-out infinite; }
+  .art .breeze2{ animation-delay:.6s; }
+  .art .breeze3{ animation-delay:1.2s; }
+  @keyframes breeze{ 0%,100%{opacity:.25; transform:translateY(-4px);} 50%{opacity:.95; transform:translateY(6px);} }
+
+  .p1grid{ display:grid; grid-template-columns:460px 1fr; align-items:center; gap:56px; width:100%; }
+  .copy{ min-width:0; }
+
+  .quote{ font-size:52px; line-height:1.38; font-weight:700; letter-spacing:-.01em; margin:0; color:var(--fg); }
+  .quote.sm{ font-size:44px; line-height:1.42; font-weight:600; }
+
+  .strike-wrap{ position:relative; transition:opacity .4s ease; }
+  .strike-wrap.crossed{ opacity:.45; }
+  .strike-wrap.crossed .quote{ text-decoration:line-through; text-decoration-color:var(--acc); text-decoration-thickness:4px; }
+
+  .divider{ height:1px; background:var(--line2); margin:32px 0; }
+
+  .board{ display:grid; gap:14px; }
+  .board.row4{ grid-template-columns:repeat(4,1fr); }
+  .board.col2{ grid-template-columns:repeat(2,1fr); }
+  .panel{
+    position:relative; background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:12px 10px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:8px; box-sizing:border-box;
+  }
+  .panel .pn{ position:absolute; top:6px; left:12px; font-size:36px; line-height:1.1;
+              color:var(--acc); font-weight:800; }
+  .panel svg{ width:56px; height:56px; color:var(--fg); }
+  .panel .pl{ font-size:36px; line-height:1.28; margin:0; text-align:center; color:var(--fg); }
+  .panel.mod{ border-color:var(--acc); border-width:2px; background:rgba(47,217,196,.12); }
+
+  .dim .panel{ opacity:.35; filter:grayscale(1); transition:opacity .45s ease, filter .45s ease, border-color .45s ease; }
+  .dim .panel.lit{ opacity:1; filter:none; background:rgba(47,217,196,.08); border-color:rgba(47,217,196,.45); }
+
+  .stamp{
+    position:absolute; top:8px; right:8px; transform:rotate(-7deg); z-index:5;
+    border:3px solid var(--acc); color:var(--acc); background:var(--ink);
+    font-size:36px; line-height:1.15; font-weight:900; letter-spacing:.1em;
+    padding:2px 10px 4px; white-space:nowrap; border-radius:6px;
+  }
+
+  .p3quote{ margin-top:18px; }
+  .takeaway{ font-size:36px; line-height:1.4; margin:0; color:var(--fg); font-weight:700; }
+
+  .p4grid{ display:grid; grid-template-columns:580px 1fr; gap:48px; align-items:start; }
+  .p4left{ min-width:0; }
+  .p4right{ min-width:0; }
+  .p4grid .panel{ min-height:142px; }
+  .note-line{ color:var(--fg); }
+  .p4right .ai{ margin-top:20px; }
+  .p4right .first{ margin-top:20px; }
+  .p4takeaway{ margin-top:18px; border-top:1px solid var(--line2); padding-top:14px; }
+
+  .roles{ display:flex; flex-direction:column; gap:12px; }
+  .role{ display:grid; grid-template-columns:132px 1fr; gap:16px; align-items:start; }
+  .role .rn{ font-size:38px; line-height:1.25; font-weight:800; color:var(--acc); letter-spacing:.06em; }
+  .role .rt{ font-size:36px; line-height:1.26; margin:0; font-weight:600; color:var(--fg); }
+  .role .re{ font-size:36px; line-height:1.24; margin:4px 0 0; color:var(--dim); }
+  .mini-wrap{ margin-top:14px; }
+  .mini-wrap .note{ font-size:36px; line-height:1.2; margin-bottom:8px; }
+  .board.mini{ gap:12px; }
+  .board.mini .panel{ padding:4px; gap:0; min-height:76px; border-radius:10px; }
+  .board.mini .panel svg{ width:40px; height:40px; }
+  .board.mini .panel .pl{ display:none; }
+  .board.mini .panel .pn{ font-size:36px; top:4px; left:10px; }
+
+  .cluster{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:stretch; }
+  .cluster .q1,.cluster .q2,.cluster .q3{
+    position:static; display:flex; align-items:center; justify-content:center;
+    font-size:36px; line-height:1.36; font-weight:700; color:var(--fg);
+    border:1px solid var(--line2); background:var(--panel); border-radius:12px;
+    padding:12px 16px; min-height:112px; box-sizing:border-box; text-align:center;
+  }
+  .down{ text-align:center; font-size:38px; line-height:1; color:var(--acc); margin:10px 0 12px; }
+
+  .insight{ font-size:52px; line-height:1.28; font-weight:800; letter-spacing:-.015em; margin:6px 0 0; color:var(--fg); }
+  .hmw{ font-size:36px; line-height:1.48; margin:6px 0 0; color:var(--fg); }
+  .hmw .u{ border-bottom:3px solid var(--acc); padding-bottom:1px; }
+  .hmw-block{ margin-top:18px; }
+
+  .p7board .panel{ min-height:146px; }
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:44px; margin-top:16px; }
+  .k{ font-size:36px; line-height:1.2; font-weight:700; color:var(--acc); letter-spacing:.06em; margin:0 0 4px; }
+  .v{ font-size:36px; line-height:1.4; margin:0; color:var(--fg); }
+  .v.dimtxt{ color:var(--dim); }
+  .next{ border-top:1px solid var(--line2); padding-top:10px; margin-top:12px; }
+  .next .v{ font-weight:800; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">01　起點</div>
+      <div class="pno">1 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p1grid">
+        <div class="art fragment" data-fragment-index="0">
+          <!-- 分離式冷氣線稿 SVG -->
+          <svg viewBox="0 0 220 180" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="18" y="24" width="184" height="68" rx="14"/>
+            <line x1="34" y1="68" x2="186" y2="68"/>
+            <path d="M40 76h140l-6 10H46z"/>
+            <circle cx="174" cy="44" r="5" fill="#2FD9C4" stroke="none"/>
+            <line x1="142" y1="44" x2="160" y2="44" stroke="#2FD9C4" stroke-width="4"/>
+            <path class="breeze" d="M64 106c-4 12 4 18 0 30" stroke="#2FD9C4" stroke-width="4"/>
+            <path class="breeze breeze2" d="M110 106c-4 12 4 18 0 30" stroke="#2FD9C4" stroke-width="4"/>
+            <path class="breeze breeze3" d="M156 106c-4 12 4 18 0 30" stroke="#2FD9C4" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="copy">
+          <p class="who fragment" data-fragment-index="1">我是地表最強那間 AI 公司<br>前瞻應用中心的主管。</p>
+          <div class="pick fragment" data-fragment-index="2">
+            <h1 class="hero">我選了<span class="mark">冷氣</span></h1>
+            <p class="why">每天上班與睡覺都離不開，<br>卻不懂<span class="hl">人在哪裡、何時睡著</span>。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出冷氣，再出身分，最後出選冷氣的理由。
+      為什麼是這台：辦公與睡眠天天吹，但傳統冷氣只看固定溫度，不知道人在哪、作息固不固定，也不知道人什麼時候已經睡著。
+    </aside>
+  </section>
+
+  <!-- 2 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">02　去問（第一輪）</div>
+      <div class="pno">2 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="fragment" data-fragment-index="0">
+        <p class="lbl">我原本以為</p>
+        <p class="quote sm" style="margin-top:10px;">拿掉螢幕、全自動調溫，加上手機自由遙控就夠了。</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="fragment" data-fragment-index="1">
+        <p class="lbl">小安說</p>
+        <p class="quote" style="margin-top:12px;">「按了機身按鈕卻沒有螢幕反饋，不知道有沒有調成功；<br>大家一直拿手機調反而會讓冷氣互相衝突。」</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>去問　AI 扮的小安</span><span>W7 島上</span></div>
+    <aside class="notes">
+      原話出處：W7 設計開發報告第一章；W8 研究員手冊第 8 步四欄對照表「小安說的」。
+      小安點出兩個盲點：無螢幕缺乏反饋感，以及多人手機搶調會造成衝突。
+    </aside>
+  </section>
+
+  <!-- 3 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">03　去問、給他用（第二輪）</div>
+      <div class="pno">3 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:18px;">一位同學推翻了我什麼</h1>
+
+      <div class="fragment" data-fragment-index="0">
+        <p class="lbl">我帶去的分鏡</p>
+        <div class="board row4" style="margin-top:10px;">
+          <div class="panel">
+            <span class="pn">1</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="32" r="14"/>
+              <path d="M32 8v6M32 50v6M8 32h6M50 32h6" stroke="#2FD9C4"/>
+            </svg>
+            <p class="pl">進辦公室很悶熱</p>
+          </div>
+          <div class="panel">
+            <span class="pn">2</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 32c8-12 16-18 24-18s16 6 24 18c-8 12-16 18-24 18S16 44 8 32z"/>
+              <circle cx="32" cy="32" r="6"/>
+              <circle cx="32" cy="32" r="2" fill="#2FD9C4" stroke="none"/>
+            </svg>
+            <p class="pl">AI 感測室內溫度</p>
+          </div>
+          <div class="panel">
+            <span class="pn">3</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="18" y="6" width="28" height="52" rx="6"/>
+              <path d="M26 46h12"/>
+              <circle cx="32" cy="34" r="3" fill="#2FD9C4" stroke="none"/>
+            </svg>
+            <p class="pl">每天固定問調幾度</p>
+            <div class="stamp fragment" data-fragment-index="2">推翻</div>
+          </div>
+          <div class="panel">
+            <span class="pn">4</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="22" r="9"/>
+              <path d="M14 54c2-10 9-15 18-15s16 5 18 15"/>
+            </svg>
+            <p class="pl">大家各自調溫度</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment p3quote" data-fragment-index="1">
+        <p class="lbl">姊姊（區公所內勤）說</p>
+        <p class="quote sm" style="margin-top:8px;">「手機跳通知直接按『冷』或『熱』很直覺，不用去想 25 還是 26 度；<br>而且每天問會煩。」</p>
+      </div>
+
+      <p class="fragment takeaway" data-fragment-index="3" style="margin-top:16px; border-top:1px solid var(--line2); padding-top:12px;">
+        被推翻的：<span class="mark">使用者不想想幾度，也不想每天被通知打斷。</span>
+      </p>
+    </div>
+
+    <div class="ft"><span>去問、給他用　區公所姊姊</span><span>W8</span></div>
+    <aside class="notes">
+      原話出處：W8 研究員手冊第 8 步「真人說的」。
+      「推翻」蓋在第 3 格「每天固定問調幾度」上。我後來把通知改成「冷／熱」二選一，且僅在溫差大時推播一次。
+    </aside>
+  </section>
+
+  <!-- 4 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">04　給他用（第三輪）</div>
+      <div class="pno">4 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p4grid">
+        <div class="p4left">
+          <p class="lbl">改過的四格分鏡</p>
+          <div class="board col2 dim" style="gap:12px; margin-top:10px;">
+            <div class="panel fragment lit" data-fragment-index="1">
+              <span class="pn">1</span>
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="10" y="28" width="44" height="18" rx="4"/>
+                <path d="M10 46v8M54 46v8M14 28v-8h14v8"/>
+              </svg>
+              <p class="pl">床位在最裡面</p>
+            </div>
+            <div class="panel fragment lit" data-fragment-index="1">
+              <span class="pn">2</span>
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 32c8-12 16-18 24-18s16 6 24 18c-8 12-16 18-24 18S16 44 8 32z"/><circle cx="32" cy="32" r="6"/>
+                <circle cx="32" cy="32" r="2" fill="#2FD9C4" stroke="none"/>
+              </svg>
+              <p class="pl">感測進房躺下</p>
+            </div>
+            <div class="panel fragment lit" data-fragment-index="2">
+              <span class="pn">3</span>
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 14h44a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H28L16 54V44h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z"/>
+                <circle cx="22" cy="28" r="2" fill="#2FD9C4" stroke="none"/>
+              </svg>
+              <p class="pl">靜音推播冷或熱</p>
+            </div>
+            <div class="panel fragment lit" data-fragment-index="3">
+              <span class="pn">4</span>
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M40 16a18 18 0 1 0 10 26 14 14 0 1 1-10-26z"/>
+                <circle cx="44" cy="20" r="2" fill="#2FD9C4" stroke="none"/>
+              </svg>
+              <p class="pl">睡著後卻沒看到</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p4right">
+          <p class="note note-line">晚上十二點回工作寢室，床位在最裡面、<span class="hl">面板在門口</span>。</p>
+
+          <div class="fragment ai" data-fragment-index="2">
+            <p class="lbl">我替冷氣裡的 AI 說</p>
+            <p class="v" style="margin-top:8px;">「不用起身走到門口面板，我傳了靜音通知到你手機，只要點『冷』或『熱』，我就會自動微調。」</p>
+          </div>
+
+          <div class="fragment first" data-fragment-index="3">
+            <p class="lbl">爸爸（工作寢室使用者）的第一句</p>
+            <p class="quote" style="margin-top:8px; font-size:52px;">「睡著了誰還會去看手機？」</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="fragment takeaway p4takeaway" data-fragment-index="4">
+        差最多的一列：<span class="hl">醒著時給一鍵掌控，熟睡後必須由 AI 主動接管。</span>
+      </p>
+    </div>
+
+    <div class="ft"><span>給他用　替 AI 開口</span><span>W9 工作寢室</span></div>
+    <aside class="notes">
+      原話出處：W9 研究員手冊第 4 步問題三「睡著了誰還會去看手機」，以及第 8 步四欄對照表總結。
+      動畫：四格一格一格亮，亮到第 3 格出我替 AI 說的話，亮到第 4 格出爸爸的關鍵反問。
+    </aside>
+  </section>
+
+  <!-- 5 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">05　說清楚、想辦法</div>
+      <div class="pno">5 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="cluster">
+        <div class="q1 fragment" data-fragment-index="0">小安：「沒有螢幕反饋，不知道有沒有調成功。」</div>
+        <div class="q2 fragment" data-fragment-index="1">姊姊：「每天問會煩，按『冷』或『熱』就好。」</div>
+        <div class="q3 fragment" data-fragment-index="2">爸爸：「半夜走去門口按完，睡意全沒了。」</div>
+      </div>
+
+      <div class="down fragment" data-fragment-index="3">↓</div>
+
+      <div class="fragment" data-fragment-index="4">
+        <p class="lbl">洞見</p>
+        <p class="insight">作息不固定、面板又在門口時，<br>醒著要一鍵冷熱，睡著要 AI 不打擾地接管。</p>
+      </div>
+
+      <div class="fragment hmw-block" data-fragment-index="5">
+        <p class="lbl">我們可以怎麼</p>
+        <p class="hmw">我們可以怎麼讓面板在門口、作息又不固定的使用者，醒著時躺著一鍵微調冷熱、<span class="u">熟睡後則由冷氣自動接管而不打斷睡眠</span>？</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>說清楚、想辦法</span><span>三輪放在一起看</span></div>
+    <aside class="notes">
+      洞見與「我們可以怎麼」出處：W9 研究員手冊第 6 步問題一、問題二。
+      三句原話從三輪聚到中間，收成洞見與設計題目。
+    </aside>
+  </section>
+
+  <!-- 6 -->
+  <section class="pg" data-auto-animate>
+    <div class="hd">
+      <div class="tag">06　回頭看</div>
+      <div class="pno">6 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:14px;">三輪下來，我會了什麼</h1>
+
+      <div class="roles">
+        <div class="role fragment" data-fragment-index="0">
+          <div class="rn">夢想家</div>
+          <div>
+            <p class="rt">我會從空間動線與動作裡，追問出嘴上沒說的痛點。</p>
+            <p class="re">證據：第三輪第 3 步，在門口面板與床位間連問四次為什麼。</p>
+          </div>
+        </div>
+        <div class="role fragment" data-fragment-index="1">
+          <div class="rn">設計師</div>
+          <div>
+            <p class="rt">我會依使用者反應，調整 AI 介入時機與操作門檻。</p>
+            <p class="re">證據：第二輪第 7 步，姊姊說每天問會煩，改溫差大才推播。</p>
+          </div>
+        </div>
+        <div class="role fragment" data-fragment-index="2">
+          <div class="rn">工匠</div>
+          <div>
+            <p class="rt">我能用分鏡與現場角色扮演，做出真實互動原型。</p>
+            <p class="re">證據：第一輪主管報告原型，與第三輪第 4 步替 AI 開口。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment mini-wrap" data-fragment-index="3">
+        <p class="note">上一版四格分鏡</p>
+        <div class="board row4 mini">
+          <div class="panel" data-id="p1">
+            <span class="pn">1</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="10" y="28" width="44" height="18" rx="4"/><path d="M10 46v8M54 46v8"/>
+            </svg>
+            <p class="pl">床位在最裡面</p>
+          </div>
+          <div class="panel" data-id="p2">
+            <span class="pn">2</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 32c8-12 16-18 24-18s16 6 24 18c-8 12-16 18-24 18S16 44 8 32z"/><circle cx="32" cy="32" r="6"/>
+            </svg>
+            <p class="pl">感測進房躺下</p>
+          </div>
+          <div class="panel" data-id="p3">
+            <span class="pn">3</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 14h44a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H28L16 54V44h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z"/>
+            </svg>
+            <p class="pl">靜音推播冷或熱</p>
+          </div>
+          <div class="panel" data-id="p4">
+            <span class="pn">4</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="18" y="6" width="28" height="52" rx="6"/><path d="M26 46h12"/>
+            </svg>
+            <p class="pl">只靠手機通知調溫</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭看　三輪</span><span>6 / 7</span></div>
+    <aside class="notes">
+      三個證據分別來自第三輪、第二輪、第一輪。
+      出處：W9 研究員手冊最後一頁「三輪回頭看」。
+    </aside>
+  </section>
+
+  <!-- 7 -->
+  <section class="pg" data-auto-animate>
+    <div class="hd">
+      <div class="tag">07　回頭修改</div>
+      <div class="pno">7 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:16px;">我改了第 <span class="mark">4</span> 格</h1>
+
+      <div class="board row4 p7board" style="gap:14px;">
+        <div class="panel" data-id="p1">
+          <span class="pn">1</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="28" width="44" height="18" rx="4"/><path d="M10 46v8M54 46v8"/>
+          </svg>
+          <p class="pl">床位在最裡面</p>
+        </div>
+        <div class="panel" data-id="p2">
+          <span class="pn">2</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 32c8-12 16-18 24-18s16 6 24 18c-8 12-16 18-24 18S16 44 8 32z"/><circle cx="32" cy="32" r="6"/>
+          </svg>
+          <p class="pl">感測進房躺下</p>
+        </div>
+        <div class="panel" data-id="p3">
+          <span class="pn">3</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 14h44a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H28L16 54V44h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z"/>
+          </svg>
+          <p class="pl">免解鎖按冷或熱</p>
+        </div>
+        <div class="panel mod" data-id="p4">
+          <span class="pn">4</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M40 16a18 18 0 1 0 10 26 14 14 0 1 1-10-26z"/>
+            <circle cx="44" cy="20" r="3" fill="#2FD9C4" stroke="none"/>
+          </svg>
+          <p class="pl">熟睡自動調升 1～2°C</p>
+        </div>
+      </div>
+
+      <div class="two">
+        <div>
+          <p class="k">原本</p>
+          <p class="v dimtxt">半夜繼續靠手機通知讓使用者自己按冷熱。</p>
+          <p class="k" style="margin-top:8px;">改成</p>
+          <p class="v">偵測進入熟睡後，AI 自動調升 1～2°C 並零通知打擾；醒著時則用鎖定畫面一鍵按冷熱。</p>
+        </div>
+        <div>
+          <p class="k">為什麼</p>
+          <p class="v">爸爸在第 4 格打問號，說「睡著了誰還會去看手機」，且半夜解鎖找 App 很麻煩。</p>
+          <div class="next fragment" data-fragment-index="0">
+            <p class="k">主管的下一步</p>
+            <p class="v">改一個地方再試：下一輪找輪班醫護值班室實測。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭修改　第 4 格</span><span>7 / 7</span></div>
+    <aside class="notes">
+      出處：W9 研究員手冊第 7 步問題一、問題二，以及第 5 步問題二（醫院值班室醫師或護理師）。
+      動畫：第 6 頁結束時四格分鏡還在畫面上；翻到第 7 頁，只有第 4 格變形，其他三格不動。
+    </aside>
+  </section>
+
+</div></div>
+<script src="reveal/dist/reveal.js"></script>
+<script src="reveal/dist/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width:1600, height:900, margin:0, hash:true,
+    center:false, controls:false, progress:false,
+    transition:'fade', transitionSpeed:'fast',
+    autoAnimateDuration:0.9, autoAnimateEasing:'cubic-bezier(.6,.05,.2,1)',
+    plugins:[RevealNotes]
+  });
+</script>
+</body>
+</html>
